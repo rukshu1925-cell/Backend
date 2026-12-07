@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" id="form">
+        <input type="text" placeholder="Name" id="name">
+        <input type="email" placeholder="Email" id="email">
+        <input type="password" placeholder="Password" id="password">
+        <input type="age" placeholder="age" id="age">
+        <input type="submit">
+    </form>
+
+    <script>
+        let form = document.getElementById("form")
+        
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            let name = document.getElementById("name").value.trim()
+            let email = document.getElementById("email").value.trim()
+            let password = document.getElementById("password").value.trim()
+            let age = document.getElementById("age").value.trim()
+
+            let payload = {
+                Name:name,
+                Email:email,
+                Password:password,
+                Age:age
+            }
+
+            fetch("http://localhost:2010/post",{
+                method:"POST",
+                headers:{"content-type":"application/json"},
+                body:JSON.stringify(payload)
+            }).then((res)=>res.json()).then((res)=>console.log(res)).catch((err)=>console.log(err))
+        })
+    </script>
+</body>
+</html>
